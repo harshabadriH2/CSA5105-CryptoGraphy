@@ -1,0 +1,21 @@
+#include <stdio.h>
+
+/* gcd via Euclid's algorithm */
+int gcd(int x, int y) {
+    while (y != 0) {
+        int t = y;
+        y = x % y;
+        x = t;
+    }
+    return x;
+}
+
+int main(void) {
+    printf("Allowed values of a (gcd(a,26) = 1):\n");
+    for (int a = 1; a < 26; a++) {
+        if (gcd(a, 26) == 1)
+            printf("%d ", a);
+    }
+    printf("\n");
+    return 0;
+}
