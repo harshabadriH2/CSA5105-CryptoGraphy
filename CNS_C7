@@ -1,0 +1,36 @@
+#include <stdio.h>
+#include <string.h>
+
+/* Symbol -> plaintext letter */
+struct map { const char *sym; char pl; };
+struct map table[] = {
+    {"8",'e'}, {";",'t'}, {"4",'h'}, {"5",'a'}, {"6",'i'}, {"*",'n'},
+    {"3",'g'}, {"‡",'o'}, {"†",'d'}, {"0",'l'}, {")",'s'}, {"2",'b'},
+    {".",'p'}, {"¶",'v'}, {"(",'r'}, {"9",'m'}, {"?",'u'}, {"]",'w'},
+    {":",'y'}, {"1",'f'}, {"—",'c'}
+};
+#define N (sizeof(table) / sizeof(table[0]))
+
+int main(void) {
+    char cipher[2000];
+    fgets(cipher, sizeof(cipher), stdin);
+
+    for (size_t i = 0; cipher[i] != '\0'; ) {
+        int found = 0;
+        for (size_t k = 0; k < N; k++) {
+            size_t len = strlen(table[k].sym);
+            if (strncmp(&cipher[i], table[k].sym, len) == 0) {
+                putchar(table[k].pl);
+                i += len;
+                found = 1;
+                break;
+            }
+        }
+        if (!found) {              /* spaces and unknown symbols pass through */
+            putchar(cipher[i]);
+            i++;
+        }
+    }
+    putchar('\n');
+    return 0;
+}
