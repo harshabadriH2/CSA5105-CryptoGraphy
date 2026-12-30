@@ -1,0 +1,33 @@
+#include <stdio.h>
+#include <ctype.h>
+#include <string.h>
+
+/* Both sender and receiver memorise this 26-letter permuted alphabet.
+   Position i holds the cipher letter for plaintext letter 'A'+i. */
+const char KEY[] = "QWERTYUIOPASDFGHJKLZXCVBNM";
+
+int main(void) {
+    char mode, text[500];
+    int i;
+
+    printf("E = encrypt, D = decrypt: ");
+    scanf(" %c", &mode);
+    getchar();
+    printf("Enter text: ");
+    fgets(text, sizeof(text), stdin);
+
+    for (i = 0; text[i]; i++) {
+        if (!isalpha(text[i])) continue;
+        int up = isupper(text[i]);
+        char c = toupper(text[i]), out;
+
+        if (toupper(mode) == 'E')
+            out = KEY[c - 'A'];                    /* plain -> cipher */
+        else
+            out = 'A' + (strchr(KEY, c) - KEY);    /* cipher -> plain */
+
+        text[i] = up ? out : tolower(out);
+    }
+    printf("Result: %s", text);
+    return 0;
+}
